@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Storage Capacity Calculator</title>
+    <style>
+        /* تصميم عصري يناسب تطبيقات الأندرويد */
+        body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f4f7f9; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 15px; box-sizing: border-box; }
+        .card { background: white; padding: 25px; border-radius: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); width: 100%; max-width: 400px; }
+        h2 { color: #1a73e8; font-size: 22px; text-align: center; margin-top: 0; }
+        p { color: #5f6368; font-size: 14px; text-align: center; margin-bottom: 25px; }
+        label { display: block; margin-top: 15px; font-weight: 600; color: #3c4043; font-size: 14px; }
+        select, input { width: 100%; padding: 14px; margin-top: 8px; border: 1px solid #dadce0; border-radius: 12px; font-size: 16px; box-sizing: border-box; outline: none; transition: border-color 0.2s; }
+        select:focus, input:focus { border-color: #1a73e8; }
+        button { width: 100%; padding: 16px; background-color: #1a73e8; color: white; border: none; border-radius: 12px; margin-top: 25px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background 0.2s; }
+        button:hover { background-color: #1557b0; }
+        #resultBox { margin-top: 25px; padding: 20px; background: #e8f0fe; border-radius: 16px; text-align: center; display: none; border: 1px dashed #1a73e8; }
+        #resultValue { color: #174ea6; font-size: 24px; font-weight: bold; margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Storage Estimator</h2>
+        <p>Calculate the recommended SD card size for your camera recordings.</p>
+        
+        <label>Video Resolution</label>
+        <select id="quality">
+            <option value="2.5">HD (1080p / 2MP)</option>
+            <option value="4.5">2K (QHD / 4MP)</option>
+            <option value="9">4K (UHD / 8MP)</option>
+        </select>
+        
+        <label>Recording Days</label>
+        <input type="number" id="days" placeholder="e.g. 7" min="1">
+        
+        <button onclick="calculate()">Calculate Now</button>
+        
+        <div id="resultBox">
+            <div style="font-size: 13px; color: #5f6368; font-weight: 500;">Estimated Storage Required:</div>
+            <div id="resultValue">0 GB</div>
+            <div style="font-size: 11px; color: #70757a; margin-top: 10px;">*Based on continuous recording (H.265 compression)</div>
+        </div>
+    </div>
+
+    <script>
+        function calculate() {
+            const q = document.getElementById('quality').value;
+            const d = document.getElementById('days').value;
+            const resBox = document.getElementById('resultBox');
+            const resVal = document.getElementById('resultValue');
+            
+            if(d > 0) {
+                // معادلة حسابية دقيقة مبنية على معدل البت المتوسط للكاميرات الذكية
+                const gbRequired = q * d; 
+                resVal.innerText = Math.ceil(gbRequired) + " GB";
+                resBox.style.display = 'block';
+            } else {
+                alert("Please enter a valid number of days");
+            }
+        }
+    </script>
+</body>
+</html>
